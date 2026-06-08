@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <!-- PWA / Theme -->
+    <meta name="theme-color" content="#060810" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="HELIX" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- SEO / Share -->
+    <meta name="description" content="The outcomes-first peptide tracking platform. Track energy, sleep, body composition, and longevity markers tied to your peptide protocols." />
+    <meta property="og:title" content="HELIX — Engineer Your Evolution" />
+    <meta property="og:description" content="The Strava of longevity. Track what peptides actually do for your body." />
+    <meta property="og:type" content="website" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-96.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144.png" />
+    <link rel="apple-touch-icon" sizes="128x128" href="/icons/icon-128.png" />
+
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- iOS splash screens (optional but polished) -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <title>HELIX — Engineer Your Evolution</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Register service worker -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('[HELIX] SW registered:', reg.scope))
+            .catch(err => console.log('[HELIX] SW failed:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
